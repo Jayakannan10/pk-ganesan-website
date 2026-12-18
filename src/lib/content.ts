@@ -37,7 +37,7 @@ export const about = {
       role: { ta: "நிறுவனர் · அரசு உரிமம் பெற்ற பத்திர எழுத்தர்", en: "Founder · Licensed deed writer" },
       parent: { ta: "த/பெ. P. கந்தசாமி", en: "S/o P. Kanthasamy" },
       phones: ["92452 88713", "97916 18600"],
-      photo: "/images/pk-ganesan.jpg",
+      photo: "/images/pk-ganesan.png",
     },
     {
       name: { ta: "S. வெங்கடேசன்", en: "S. Venkadesan" },

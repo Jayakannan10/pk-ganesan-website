@@ -50,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <style>{`.loader{display:none!important}`}</style>
         </noscript>
         {children}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </body>
     </html>
   );
