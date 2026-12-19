@@ -40,13 +40,23 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cloudflare Pages (static) serves the `out` folder. Cache Components and
+  // Partial Prefetching are not supported with a static export.
+  output: "export",
+  cacheComponents: false,
+  partialPrefetching: false,
+  images: { unoptimized: true },
   // don't advertise the framework in every response
   poweredByHeader: false,
-  async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
-  },
+  // Static export cannot serve headers() in production; Cloudflare reads public/_headers.
+  // Dev still uses these so localhost keeps the same policy.
+  ...(isDev
+    ? {
+        async headers() {
+          return [{ source: "/:path*", headers: securityHeaders }];
+        },
+      }
+    : {}),
   // Dev only: lets an ngrok tunnel load the dev server. Hostnames only (no https:// or port).
   // Never put the dev server (`next dev`) on the public internet; host the production build instead.
   allowedDevOrigins: [
