@@ -54,13 +54,29 @@ export default function HeroCanvas() {
         sceneRef.current = scene;
         const s = scene;
 
+        // The canvas is sized by CSS to the band between the fixed header and footer, so the
+        // deed is framed in what is actually visible: measure the canvas, not the hero.
+        // In portrait the deed rests in whatever room the copy leaves above the ticker. Layout
+        // offsets (not rects) so the copy's own intro transforms don't skew the measurement;
+        // the copy and the canvas both start at the header line.
+        const hero = el.closest(".hero")!;
+        const ctas = hero.querySelector<HTMLElement>(".hero-ctas");
+        const foot = hero.querySelector<HTMLElement>(".hero-foot");
         const resize = () => {
-          const r = el.parentElement!.getBoundingClientRect();
+          const r = el.getBoundingClientRect();
+          if (!r.width || !r.height) return;
           s.resize(r.width, r.height);
+          if (ctas) {
+            const copyEnd = ctas.offsetTop + ctas.offsetHeight;
+            const footTop = r.height - (foot?.offsetHeight ?? 0);
+            s.setBand(copyEnd / r.height, footTop / r.height);
+          }
         };
         resize();
         const ro = new ResizeObserver(resize);
-        ro.observe(el.parentElement!);
+        ro.observe(el);
+        // the copy changes height when fonts land or the language switches
+        hero.querySelectorAll(".hero-title, .hero-sub, .hero-foot").forEach((n) => ro.observe(n));
         cleanups.push(() => ro.disconnect());
 
         if (reduced) {

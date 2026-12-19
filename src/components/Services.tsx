@@ -241,7 +241,7 @@ export default function Services() {
   }, [lang]);
 
   return (
-    <section className="services" data-section="services" data-theme="saffron" ref={root}>
+    <section className="services" data-section="services" data-theme="copper" ref={root}>
       <div className="svc-stage">
         <canvas className="svc-canvas" aria-hidden="true" />
         <div className="svc-tip" aria-hidden="true">
@@ -270,8 +270,10 @@ export default function Services() {
             const num = String(i + 1).padStart(2, "0");
             return (
               <a key={i} className="svc-card" href={wa(contact.whatsapp, msg)} target="_blank" rel="noopener noreferrer" data-cursor="whatsapp">
+                <span className="svc-card-foil" aria-hidden="true" />
+                <span className="svc-card-corners" aria-hidden="true" />
                 <span className="svc-card-top mono">
-                  <span>{num}</span>
+                  <span className="svc-card-num">{num}</span>
                   <span className="svc-card-tag">P.K G · DOCS</span>
                   <span className="svc-card-arrow" aria-hidden="true">
                     ↗
@@ -279,6 +281,9 @@ export default function Services() {
                 </span>
                 <span className="svc-card-ghost" aria-hidden="true">
                   {num}
+                </span>
+                <span className="svc-card-seal" aria-hidden="true">
+                  PKG
                 </span>
                 <span className="svc-card-body">
                   <span className="svc-card-name">
@@ -289,7 +294,6 @@ export default function Services() {
                       {s.name.en}
                     </span>
                   </span>
-                  {/* the other language, as a quiet subtitle */}
                   <span className="svc-card-sub mono">
                     <span className="l-ta">{s.name.en}</span>
                     <span className="l-en">{s.name.ta}</span>

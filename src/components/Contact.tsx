@@ -1,10 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { contact, tel, wa } from "@/lib/content";
+import { onReady } from "@/lib/ready";
+import { reducedMotion } from "@/lib/scroll";
 import { T } from "./T";
 
-// Mon–Sat 9:30–20:00, India time, whatever the visitor's own time zone
+gsap.registerPlugin(ScrollTrigger);
+
 function isOpenNow() {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Kolkata",
@@ -53,6 +58,7 @@ function CopyButton({ value }: { value: string }) {
 }
 
 export default function Contact() {
+  const root = useRef<HTMLElement>(null);
   const [open, setOpen] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -62,8 +68,33 @@ export default function Contact() {
     return () => clearInterval(t);
   }, []);
 
+  useEffect(() => {
+    const el = root.current!;
+    if (reducedMotion()) return;
+    const ctx = gsap.context(() => {});
+    const off = onReady(() => {
+      ctx.add(() => {
+        gsap.utils.toArray<HTMLElement>(".contact-tile", el).forEach((tile, i) => {
+          gsap.from(tile, {
+            autoAlpha: 0,
+            y: 56,
+            rotateY: i % 2 ? -12 : 12,
+            filter: "blur(12px)",
+            duration: 1.15,
+            ease: "expo.out",
+            scrollTrigger: { trigger: tile, start: "top 88%" },
+          });
+        });
+      });
+    });
+    return () => {
+      off();
+      ctx.revert();
+    };
+  }, []);
+
   return (
-    <section className="contact section" data-section="contact" data-theme="saffron">
+    <section className="contact section" data-section="contact" data-theme="copper" ref={root}>
       <div className="wrap">
         <header className="sec-head">
           <span className="mono sec-num">05</span>
@@ -77,28 +108,30 @@ export default function Contact() {
           <T t={contact.title} split />
         </h2>
 
-        <div className="ledger">
+        <div className="contact-grid">
           {contact.people.map((p, i) => (
-            <div className="ledger-row" key={i} data-reveal>
-              <span className="ledger-key">
+            <article className="contact-tile contact-person" key={i}>
+              <span className="svc-card-corners" aria-hidden="true" />
+              <h3 className="contact-person-name">
                 <T t={p.name} />
-              </span>
-              <div className="ledger-val">
+              </h3>
+              <div className="contact-tile-v">
                 {p.phones.map((ph) => (
                   <div className="ledger-phone" key={ph}>
-                    <a href={tel(ph)} className="big-link" data-cursor="call">
+                    <a href={tel(ph)} className="big-link contact-phone" data-cursor="call">
                       {ph}
                     </a>
                     <CopyButton value={ph} />
                   </div>
                 ))}
               </div>
-            </div>
+            </article>
           ))}
 
-          <div className="ledger-row" data-reveal>
-            <span className="ledger-key">WhatsApp</span>
-            <div className="ledger-val">
+          <article className="contact-tile">
+            <span className="svc-card-corners" aria-hidden="true" />
+            <span className="mono contact-tile-k">WhatsApp</span>
+            <div className="contact-tile-v">
               <div className="ledger-phone">
                 <a href={wa(contact.whatsapp)} target="_blank" rel="noopener noreferrer" className="big-link" data-cursor="whatsapp">
                   {contact.whatsapp}
@@ -106,13 +139,14 @@ export default function Contact() {
                 <CopyButton value={contact.whatsapp} />
               </div>
             </div>
-          </div>
+          </article>
 
-          <div className="ledger-row" data-reveal>
-            <span className="ledger-key">
+          <article className="contact-tile contact-tile-wide">
+            <span className="svc-card-corners" aria-hidden="true" />
+            <span className="mono contact-tile-k">
               <T t={contact.addressLabel} />
             </span>
-            <div className="ledger-val">
+            <div className="contact-tile-v">
               <p className="ledger-text">
                 <T t={contact.address} />
               </p>
@@ -121,13 +155,14 @@ export default function Contact() {
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
-          </div>
+          </article>
 
-          <div className="ledger-row" data-reveal>
-            <span className="ledger-key">
+          <article className="contact-tile contact-tile-wide">
+            <span className="svc-card-corners" aria-hidden="true" />
+            <span className="mono contact-tile-k">
               <T t={contact.hoursLabel} />
             </span>
-            <div className="ledger-val">
+            <div className="contact-tile-v">
               <p className="ledger-text">
                 <T t={contact.hours} />
               </p>
@@ -138,7 +173,7 @@ export default function Contact() {
                 </span>
               )}
             </div>
-          </div>
+          </article>
         </div>
 
         <p className="disclaimer" data-reveal>

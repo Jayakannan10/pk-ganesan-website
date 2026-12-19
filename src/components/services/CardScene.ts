@@ -42,7 +42,7 @@ const RAIL: [number, number, number][] = [
 ];
 
 /** css px radius of the DOM card, so the settled copy has the same corners */
-const DOM_RADIUS_PX = 3;
+const DOM_RADIUS_PX = 28;
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const inOut3 = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -283,8 +283,8 @@ export class CardScene {
             uHover: { value: 0 },
             uSettle: { value: 0 },
             uAspect: { value: 16 / 9 },
-            uRadius: { value: 0.07 },
-            uRimHot: { value: new THREE.Color("#e8364f") },
+            uRadius: { value: 0.14 },
+            uRimHot: { value: new THREE.Color("#e8b56a") },
           },
         });
         const mesh = new THREE.Mesh(this.geo, mat);
@@ -432,7 +432,7 @@ export class CardScene {
       u.uOpacity.value = st.opacity;
       u.uHover.value = c.hover;
       u.uSettle.value = settle;
-      u.uRadius.value = THREE.MathUtils.lerp(0.07, radiusGrid, settle);
+      u.uRadius.value = THREE.MathUtils.lerp(0.14, radiusGrid, settle);
       m.visible = st.opacity > 0.001;
     });
 

@@ -76,8 +76,9 @@ export default function Hero() {
   const ticker = services.items.map((s) => s.name);
 
   return (
-    <section className="hero" data-section="top" data-theme="jade" ref={root}>
+    <section className="hero" data-section="top" data-theme="copper" ref={root}>
       <div className="hero-lamp" aria-hidden="true" />
+      <div className="hero-foil" aria-hidden="true" />
       <HeroCanvas />
       <div className="hero-grain" aria-hidden="true" />
 

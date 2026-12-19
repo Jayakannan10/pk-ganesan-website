@@ -62,8 +62,8 @@ export default function SmoothScroll() {
           onEnter: (els) =>
             gsap.fromTo(
               els,
-              { autoAlpha: 0, y: 44 },
-              { autoAlpha: 1, y: 0, duration: 1.1, ease: "power3.out", stagger: 0.08, overwrite: true },
+              { autoAlpha: 0, y: 52, filter: "blur(12px)" },
+              { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1.2, ease: "power3.out", stagger: 0.09, overwrite: true },
             ),
         });
 

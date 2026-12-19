@@ -4,7 +4,7 @@ import Team from "./Team";
 
 export default function About() {
   return (
-    <section className="about section" data-section="about" data-theme="ruby">
+    <section className="about section" data-section="about" data-theme="vermillion">
       <div className="wrap">
         <header className="sec-head">
           <span className="mono sec-num">01</span>
@@ -44,7 +44,23 @@ export default function About() {
             </div>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
 
+/** The people get a screen of their own, after the story. */
+export function TeamSection() {
+  return (
+    <section className="team section" data-section="team" data-theme="vermillion">
+      <div className="wrap team-shell">
+        <header className="sec-head">
+          <span className="mono sec-num">01</span>
+          <span className="mono sec-label">
+            <T t={about.team} />
+          </span>
+          <span className="rule" data-rule />
+        </header>
         <Team />
       </div>
     </section>

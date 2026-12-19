@@ -2,13 +2,10 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { footer } from "@/lib/content";
 import { onReady } from "@/lib/ready";
 import { scrollToSection, reducedMotion } from "@/lib/scroll";
 import { T } from "./T";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const WORD = "P.K Ganesan";
 
@@ -22,11 +19,11 @@ export default function Footer() {
       if (reducedMotion()) return;
       ctx.add(() => {
         gsap.from(el.querySelectorAll(".wordmark span"), {
-          yPercent: 105,
-          duration: 1.4,
+          yPercent: 110,
+          duration: 1.05,
           ease: "expo.out",
-          stagger: 0.035,
-          scrollTrigger: { trigger: el.querySelector(".wordmark"), start: "top 95%" },
+          stagger: 0.028,
+          delay: 0.75,
         });
       });
     });
@@ -37,25 +34,26 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="footer" ref={ref} data-theme="jade">
-      <div className="wrap footer-top">
-        <p className="mono">
-          <T t={footer.tagline} />
-        </p>
-        <button className="btn-text" onClick={() => scrollToSection("top")} data-cursor="go">
-          <T t={footer.top} /> ↑
-        </button>
-      </div>
-      <div className="wordmark" aria-label={WORD}>
-        {[...WORD].map((c, i) => (
-          <span key={i} aria-hidden="true" style={{ "--i": i } as CSSProperties}>
-            {c === " " ? "\u00a0" : c}
-          </span>
-        ))}
-      </div>
-      <div className="wrap footer-bottom mono">
-        <span>© 2026 P.K Ganesan Documentation</span>
-        <span>Bodinayakanur · Tamil Nadu</span>
+    <footer className="footer" ref={ref} data-theme="teal">
+      <div className="footer-inner wrap">
+        <h2 className="wordmark footer-heading" aria-label={WORD}>
+          {[...WORD].map((c, i) => (
+            <span key={i} aria-hidden="true" style={{ "--i": i } as CSSProperties}>
+              {c === " " ? "\u00a0" : c}
+            </span>
+          ))}
+        </h2>
+        <div className="footer-bar">
+          <p className="mono footer-tag">
+            <T t={footer.tagline} />
+          </p>
+          <div className="footer-actions">
+            <span className="mono footer-meta">© 2026 · Bodinayakanur</span>
+            <button className="btn-text" onClick={() => scrollToSection("top")} data-cursor="go">
+              <T t={footer.top} /> ↑
+            </button>
+          </div>
+        </div>
       </div>
     </footer>
   );

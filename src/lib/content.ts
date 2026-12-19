@@ -25,6 +25,7 @@ export const hero = {
 
 export const about = {
   label: { ta: "எங்களைப் பற்றி", en: "About us" },
+  team: { ta: "எங்கள் குழு", en: "The people" },
   title: { ta: "60 ஆண்டுகளாக தொடர்ந்து மக்கள் சேவையில்", en: "Serving people for 60 years" },
   lead: { ta: "3-வது தலைமுறையாக அரசு உரிமம் பெற்ற பத்திர எழுத்தர்கள்.", en: "Government-licensed deed writers, now in the third generation." },
   years: { ta: "ஆண்டுகள்", en: "years" },
@@ -88,18 +89,58 @@ export const checklist = {
     ta: "பத்திர வகையைப் பொறுத்து தேவைகள் மாறும். இல்லாதவை இருந்தால் முன்பே கேளுங்கள்.",
     en: "What you need depends on the deed. If something is missing, ask us first.",
   },
-  hint: { ta: "தயாரானதைத் தொட்டுக் குறியிடுங்கள்", en: "Tap each one as you get it ready" },
-  ready: { ta: "தயார்", en: "ready" },
-  reset: { ta: "மீட்டமை", en: "Reset" },
-  items: [
-    { ta: "முந்தைய (மூல) பத்திரம்", en: "Previous (parent) deed" },
-    { ta: "பட்டா, சிட்டா, அடங்கல்", en: "Patta, chitta, adangal" },
-    { ta: "வில்லங்கச் சான்றிதழ் (EC)", en: "Encumbrance certificate (EC)" },
-    { ta: "இரு தரப்பினரின் ஆதார், பான் நகல்கள்", en: "Aadhaar and PAN copies of both parties" },
-    { ta: "சர்வே எண், நான்கு எல்லை விவரம்", en: "Survey number and four-side boundaries" },
-    { ta: "சொத்து வரி, மின் கட்டண ரசீது", en: "Property tax and electricity bill receipts" },
-    { ta: "பாஸ்போர்ட் அளவு புகைப்படங்கள்", en: "Passport-size photographs" },
-  ] as Bi[],
+  groups: [
+    {
+      id: "house",
+      title: { ta: "வீட்டு மனை பத்திரமாக இருந்தால்", en: "If it is a house / plot deed" },
+      items: [
+        { ta: "முந்தைய (மூல) பத்திரம்", en: "Previous (parent) deed" },
+        { ta: "பட்டா, சிட்டா, அடங்கல்", en: "Patta, chitta, adangal" },
+        { ta: "வில்லங்கச் சான்றிதழ் (EC)", en: "Encumbrance certificate (EC)" },
+        { ta: "இரு தரப்பினரின் ஆதார், பான் நகல்கள்", en: "Aadhaar and PAN copies of both parties" },
+        { ta: "சர்வே எண், நான்கு எல்லை விவரம்", en: "Survey number and four-side boundaries" },
+        { ta: "சொத்து வரி, மின் கட்டண ரசீது", en: "Property tax and electricity bill receipts" },
+        { ta: "GEO location உடன் கூடிய இடத்தின் புகைப்படம்", en: "Photograph of the place with GEO location" },
+      ] as Bi[],
+    },
+    {
+      id: "land",
+      title: { ta: "நிலமாக இருந்தால்", en: "If it is land" },
+      items: [
+        { ta: "முந்தைய (மூல) பத்திரம்", en: "Previous (parent) deed" },
+        { ta: "பட்டா, சிட்டா, அடங்கல்", en: "Patta, chitta, adangal" },
+        { ta: "வில்லங்கச் சான்றிதழ் (EC)", en: "Encumbrance certificate (EC)" },
+        { ta: "இரு தரப்பினரின் ஆதார், பான் நகல்கள்", en: "Aadhaar and PAN copies of both parties" },
+        { ta: "சர்வே எண், நான்கு எல்லை விவரம்", en: "Survey number and four-side boundaries" },
+        { ta: "GEO location உடன் கூடிய இடத்தின் புகைப்படம்", en: "Photograph of the place with GEO location" },
+      ] as Bi[],
+    },
+    {
+      id: "vacant",
+      title: { ta: "காலி மனை இடமாக இருந்தால்", en: "If it is a vacant plot" },
+      items: [
+        { ta: "முந்தைய (மூல) பத்திரம்", en: "Previous (parent) deed" },
+        { ta: "பட்டா, சிட்டா, அடங்கல்", en: "Patta, chitta, adangal" },
+        { ta: "வில்லங்கச் சான்றிதழ் (EC)", en: "Encumbrance certificate (EC)" },
+        { ta: "இரு தரப்பினரின் ஆதார், பான் நகல்கள்", en: "Aadhaar and PAN copies of both parties" },
+        { ta: "சர்வே எண், நான்கு எல்லை விவரம்", en: "Survey number and four-side boundaries" },
+        { ta: "GEO location உடன் கூடிய இடத்தின் புகைப்படம்", en: "Photograph of the place with GEO location" },
+      ] as Bi[],
+    },
+    {
+      id: "marriage",
+      title: { ta: "திருமணப் பதிவாக இருந்தால்", en: "If it is for marriage registration" },
+      items: [
+        { ta: "மணமகன், மணமகள் ஆதார்", en: "Bridegroom and bride Aadhaar" },
+        { ta: "மணமகன், மணமகள் மதிப்பெண் சான்றிதழ் (10th அல்லது 12th)", en: "Bridegroom and bride mark sheets (10th or 12th)" },
+        { ta: "சமூகச் சான்றிதழ்", en: "Community certificate" },
+        { ta: "குடும்ப அட்டை", en: "Family card" },
+        { ta: "திருமணப் பத்திரிக்கை", en: "Marriage invitation" },
+        { ta: "மண்டப ரசீது", en: "Mandap receipt" },
+        { ta: "அம்மா, அப்பா ஆதார் அட்டை", en: "Mother and father Aadhaar cards" },
+      ] as Bi[],
+    },
+  ],
 };
 
 export const contact = {

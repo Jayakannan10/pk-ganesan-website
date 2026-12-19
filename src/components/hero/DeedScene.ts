@@ -552,6 +552,8 @@ export class DeedScene {
   private timer = new THREE.Timer();
   private portrait = false;
   private halfW = 4;
+  /** Free vertical band (fractions of the canvas height, top-down) below the hero copy. */
+  private band = { top: 0.45, bottom: 1 };
 
   /** Written by the hero's scroll timeline; read every frame. */
   source: { progress: number; intro: number } = { progress: 0, intro: 0 };
@@ -579,9 +581,9 @@ export class DeedScene {
     this.scene.environmentIntensity = 0.55;
     this.disposables.push(env);
 
-    const key = new THREE.DirectionalLight("#ffe2b8", 2.4);
+    const key = new THREE.DirectionalLight("#ffd6a0", 2.5);
     key.position.set(-3, 5, 6);
-    const rim = new THREE.DirectionalLight("#ffa040", 1.5);
+    const rim = new THREE.DirectionalLight("#4fe0c8", 1.55);
     rim.position.set(4, -1, -3);
     this.scene.add(key, rim);
 
@@ -696,6 +698,32 @@ export class DeedScene {
     if (!this.running) this.renderFrame(0);
   }
 
+  /** Portrait only: where the copy ends and the ticker begins, as fractions of the canvas height. */
+  setBand(top: number, bottom: number) {
+    this.band = { top: Math.min(Math.max(top, 0), 1), bottom: Math.min(Math.max(bottom, top), 1) };
+    if (!this.running) this.renderFrame(0);
+  }
+
+  /** Portrait framing for the resting deed: fit it in the free band, or let it peek up from it. */
+  private portraitRest() {
+    const halfH = Math.tan(THREE.MathUtils.degToRad(17.5)) * 8;
+    const toY = (f: number) => halfH * (1 - 2 * f); // canvas fraction → world y at z = 0
+    const PROJ = PAPER_H * 0.95; // on-screen height of the tilted sheet at scale 1
+    const widthFit = Math.min(1, this.halfW / 1.45);
+    const pad = 0.03;
+    const top = this.band.top + pad;
+    const bottom = this.band.bottom - pad;
+    const room = toY(top) - toY(bottom);
+    const fit = Math.min(widthFit, (room * 0.92) / PROJ);
+    if (fit >= 0.62 * widthFit) {
+      // enough room: the whole deed rests between the copy and the ticker
+      return { scale: fit, y: (toY(top) + toY(bottom)) / 2 };
+    }
+    // a phone: not enough room, so the top of the deed peeks up from below the copy
+    const scale = widthFit * 0.86;
+    return { scale, y: toY(top) - (PROJ * scale) / 2 };
+  }
+
   start() {
     if (this.running) return;
     this.running = true;
@@ -737,9 +765,10 @@ export class DeedScene {
     const portrait = this.portrait;
     // Narrow landscape panels share the hero with left copy — keep the deed further right.
     const narrowLandscape = !portrait && this.renderer.domElement.clientWidth < 900;
-    const scale = portrait ? Math.min(1, this.halfW / 1.45) : narrowLandscape ? 0.84 : 1;
-    const pose0 = portrait
-      ? { x: 0.25, y: -2.45, z: 0, rx: -0.36, ry: -0.22, rz: -0.08 }
+    const rest = portrait ? this.portraitRest() : null;
+    const scale = rest ? rest.scale : narrowLandscape ? 0.84 : 1;
+    const pose0 = rest
+      ? { x: 0.12, y: rest.y, z: 0, rx: -0.36, ry: -0.22, rz: -0.08 }
       : {
           x: this.halfW * (narrowLandscape ? 0.55 : 0.4),
           y: narrowLandscape ? -0.45 : -0.05,

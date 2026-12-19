@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import SmoothScroll from "@/components/SmoothScroll";
 import CursorLabel from "@/components/CursorLabel";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
+import About, { TeamSection } from "@/components/About";
 import Services from "@/components/Services";
 import Process from "@/components/Process";
 import Checklist from "@/components/Checklist";
@@ -20,6 +20,7 @@ export default function Page() {
       <main>
         <Hero />
         <About />
+        <TeamSection />
         <Services />
         <Process />
         <Checklist />

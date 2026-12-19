@@ -13,6 +13,7 @@ function visibleTexts(card: HTMLElement) {
     const node = n as Text;
     const el = node.parentElement;
     if (!el || !node.data.trim() || !el.getClientRects().length) continue;
+    if (el.closest(".svc-card-seal")) continue;
     out.push({ node, el, st: getComputedStyle(el) });
   }
   return out;
@@ -30,6 +31,17 @@ export async function loadCardFonts(cards: HTMLElement[]) {
   await Promise.all([...jobs].map(([f, text]) => document.fonts.load(f, text.slice(0, 400)).catch(() => [])));
 }
 
+function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+
 export function paintCard(card: HTMLElement, scale: number): HTMLCanvasElement {
   const r = card.getBoundingClientRect();
   const w = r.width;
@@ -42,29 +54,79 @@ export function paintCard(card: HTMLElement, scale: number): HTMLCanvasElement {
 
   const cs = getComputedStyle(card);
   const root = getComputedStyle(document.documentElement);
-  const rule = cs.getPropertyValue("--rule").trim() || "rgba(43,19,32,0.13)";
-  const top = parseFloat(cs.borderTopWidth) || 0;
+  const rule = cs.getPropertyValue("--rule").trim() || "rgba(255,255,255,0.18)";
+  const accent = cs.getPropertyValue("--accent").trim() || "#e8b56a";
+  const radius = 28;
 
-  // paper, with the faint ruling of the CSS background
-  ctx.fillStyle = cs.backgroundColor;
-  ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = "rgba(43,19,32,0.06)";
-  for (let y = top + 33; y < h; y += 34) ctx.fillRect(0, y, w, 1);
+  // clear — transparent glass plate
+  ctx.clearRect(0, 0, w, h);
 
-  // the mixed-colour top edge
-  const mix = ctx.createLinearGradient(0, 0, w, 0);
-  mix.addColorStop(0, root.getPropertyValue("--jade").trim() || "#12b39a");
-  mix.addColorStop(0.52, root.getPropertyValue("--saffron").trim() || "#ffa62b");
-  mix.addColorStop(1, root.getPropertyValue("--ruby").trim() || "#e8364f");
-  ctx.fillStyle = mix;
-  ctx.fillRect(0, 0, w, top);
+  // frosted glass fill (semi-transparent so the scene shows through in WebGL if alpha is used;
+  // otherwise reads as a soft dark glass tile)
+  roundRect(ctx, 0, 0, w, h, radius);
+  const glass = ctx.createLinearGradient(0, 0, w, h);
+  glass.addColorStop(0, "rgba(255,255,255,0.20)");
+  glass.addColorStop(0.42, "rgba(255,255,255,0.07)");
+  glass.addColorStop(1, "rgba(196,138,58,0.12)");
+  ctx.fillStyle = glass;
+  ctx.fill();
 
-  // inner frame (the card's ::before)
+  // deeper glass body
+  roundRect(ctx, 0, 0, w, h, radius);
+  ctx.fillStyle = "rgba(8,12,18,0.42)";
+  ctx.fill();
+
+  // rim
+  roundRect(ctx, 0.75, 0.75, w - 1.5, h - 1.5, radius - 0.5);
+  ctx.strokeStyle = "rgba(255,255,255,0.28)";
+  ctx.lineWidth = 1.25;
+  ctx.stroke();
+
+  // inner rounded frame
+  roundRect(ctx, 12, 12, w - 24, h - 24, 20);
   ctx.strokeStyle = rule;
   ctx.lineWidth = 1;
-  ctx.strokeRect(10.5, top + 10.5, w - 21, h - top - 21);
+  ctx.stroke();
 
-  // hairline above the call to action, when it is shown
+  // specular sheen
+  const sheen = ctx.createLinearGradient(0, 0, w * 0.7, h);
+  sheen.addColorStop(0, "rgba(255,255,255,0.38)");
+  sheen.addColorStop(0.32, "rgba(255,255,255,0)");
+  sheen.addColorStop(0.7, "rgba(255,255,255,0)");
+  sheen.addColorStop(1, "rgba(232,181,106,0.14)");
+  roundRect(ctx, 0, 0, w, h, radius);
+  ctx.fillStyle = sheen;
+  ctx.fill();
+
+  // PKG seal
+  const seal = card.querySelector<HTMLElement>(".svc-card-seal");
+  if (seal) {
+    const sr = seal.getBoundingClientRect();
+    const cx = sr.left - r.left + sr.width / 2;
+    const cy = sr.top - r.top + sr.height / 2;
+    const rad = Math.min(sr.width, sr.height) / 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(232,181,106,0.55)";
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad - 3.5, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(255,255,255,0.12)";
+    ctx.stroke();
+    ctx.fillStyle = accent;
+    ctx.font = `600 9px ${root.getPropertyValue("--font-mono").trim() || "monospace"}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.globalAlpha = 0.9;
+    ctx.fillText("PKG", cx, cy + 0.5);
+    ctx.globalAlpha = 1;
+    ctx.textAlign = "start";
+    ctx.textBaseline = "alphabetic";
+  }
+
   const cta = card.querySelector<HTMLElement>(".svc-card-cta");
   if (cta && cta.getClientRects().length) {
     const cr = cta.getBoundingClientRect();

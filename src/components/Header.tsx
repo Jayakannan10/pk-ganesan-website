@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { nav, tel } from "@/lib/content";
 import { T } from "./T";
 import { setLang, useLang, type Lang } from "@/lib/lang";
-import { getLenis, scrollToSection, reducedMotion, isNavigating } from "@/lib/scroll";
+import { getLenis, scrollToSection, reducedMotion } from "@/lib/scroll";
 import { onReady } from "@/lib/ready";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -18,7 +18,7 @@ export default function Header() {
   const [menu, setMenu] = useState(false);
   const busy = useRef(false);
 
-  // hide on the way down, return on the way up; flip colours over dark sections
+  // stay fixed in view; flip colours over dark sections
   useEffect(() => {
     const el = ref.current!;
     const ctx = gsap.context(() => {});
@@ -29,10 +29,8 @@ export default function Header() {
           start: 0,
           end: "max",
           onUpdate: (self) => {
-            const y = self.scroll();
-            el.classList.toggle("is-scrolled", y > 40);
-            if (isNavigating()) el.classList.remove("is-hidden");
-            else el.classList.toggle("is-hidden", self.direction === 1 && y > window.innerHeight * 0.6);
+            el.classList.toggle("is-scrolled", self.scroll() > 40);
+            el.classList.remove("is-hidden");
           },
         });
         gsap.utils.toArray<HTMLElement>("[data-theme]").forEach((section) => {
@@ -89,7 +87,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="header" ref={ref} data-theme="jade">
+      <header className="header" ref={ref} data-theme="copper">
         <div className="header-inner wrap">
           <button className="brand" onClick={() => go("top")} aria-label="P.K Ganesan Documentation">
             <span className="brand-seal" aria-hidden="true">
