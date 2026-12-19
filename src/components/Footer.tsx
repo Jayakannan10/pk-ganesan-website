@@ -4,7 +4,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import gsap from "gsap";
 import { footer } from "@/lib/content";
 import { onReady } from "@/lib/ready";
-import { scrollToSection, reducedMotion } from "@/lib/scroll";
+import { scrollToSection, quietMotion } from "@/lib/scroll";
 import { T } from "./T";
 
 const WORD = "P.K Ganesan";
@@ -16,15 +16,18 @@ export default function Footer() {
     const el = ref.current!;
     const ctx = gsap.context(() => {});
     const off = onReady(() => {
-      if (reducedMotion()) return;
+      if (quietMotion()) return;
       ctx.add(() => {
-        gsap.from(el.querySelectorAll(".wordmark span"), {
+        const letters = el.querySelectorAll(".wordmark span");
+        gsap.from(letters, {
           yPercent: 110,
           duration: 1.05,
           ease: "expo.out",
           stagger: 0.028,
           delay: 0.75,
         });
+        const failsafe = window.setTimeout(() => gsap.set(letters, { yPercent: 0 }), 2800);
+        ctx.add(() => () => window.clearTimeout(failsafe));
       });
     });
     return () => {

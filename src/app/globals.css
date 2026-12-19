@@ -43,6 +43,7 @@
   --chrome-footer: clamp(100px, 13vh, 128px);
   --safe-top: calc(var(--chrome-header) + env(safe-area-inset-top, 0px));
   --safe-bottom: calc(var(--chrome-footer) + env(safe-area-inset-bottom, 0px));
+  --stage-h: calc(100vh - var(--safe-top) - var(--safe-bottom));
   --stage-h: calc(100svh - var(--safe-top) - var(--safe-bottom));
   --view-fit: var(--stage-h);
   --hero-foot-h: 96px;
@@ -158,6 +159,11 @@ html.menu-open {
   overflow: hidden;
 }
 
+html,
+body {
+  overflow-anchor: none;
+}
+
 /* Lenis */
 html.lenis,
 html.lenis body {
@@ -170,9 +176,8 @@ html.lenis body {
   overflow: hidden;
 }
 
-html {
-  overflow-x: clip; /* keep on html — overflow-x on body breaks position:sticky */
-}
+/* Do not set overflow-x on html/body. In Firefox that turns the root into a
+   second scroller, so window scroll stays at 0 and GSAP pins never advance. */
 body {
   background: var(--night);
   color: var(--fg);
@@ -635,11 +640,13 @@ html[data-lang="en"] .l-ta {
   flex-direction: column;
   justify-content: space-between;
   padding: 120px 0 40px;
+  -webkit-clip-path: inset(0 0 100% 0);
   clip-path: inset(0 0 100% 0);
-  transition: clip-path 0.9s var(--ease);
+  transition: clip-path 0.9s var(--ease), -webkit-clip-path 0.9s var(--ease);
   pointer-events: none;
 }
 .menu.is-open {
+  -webkit-clip-path: inset(0 0 0 0);
   clip-path: inset(0 0 0 0);
   pointer-events: auto;
 }
@@ -1123,6 +1130,8 @@ html[data-lang="en"] .l-ta {
   border-radius: 28px;
   overflow: hidden;
   isolation: isolate;
+  -webkit-clip-path: inset(0 round 28px);
+  clip-path: inset(0 round 28px);
   aspect-ratio: 4 / 5;
   background: var(--night-2);
   box-shadow:
@@ -1270,6 +1279,7 @@ html[data-lang="en"] .l-ta {
   font-size: 15px;
   letter-spacing: 0.04em;
   text-transform: none;
+  white-space: nowrap;
 }
 .phone-dot {
   width: 7px;
@@ -1373,7 +1383,7 @@ html[data-lang="en"] .l-ta {
   margin: clamp(16px, 3.2vh, 34px) auto 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(148px, 1fr));
   gap: clamp(10px, 1.7vh, 18px) 18px;
 }
 .svc-3d .svc-card {
@@ -1397,9 +1407,9 @@ html[data-lang="en"] .l-ta {
   --foil-h: 0px;
   position: relative;
   min-width: 0;
-  min-height: 0;
+  min-height: 148px;
   overflow: hidden;
-  padding: 18px 24px 16px;
+  padding: 16px 22px 14px;
   display: flex;
   flex-direction: column;
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 42%, rgba(139, 92, 246, 0.08));
@@ -1555,15 +1565,15 @@ html[data-lang="en"] .l-ta {
 }
 .svc-card-body {
   position: relative;
-  margin-top: auto;
+  margin-top: 10px;
   z-index: 2;
   min-width: 0;
   max-width: 100%;
-  padding-right: clamp(40px, 12%, 64px);
+  padding-right: 48px;
   padding-bottom: 4px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 4px;
 }
 .svc-card-name {
@@ -1630,9 +1640,27 @@ html[data-lang="en"] .l-ta {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+@media (min-width: 900px) {
+  .svc-stage {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  .services {
+    overflow: visible;
+  }
+  .svc-title {
+    font-size: clamp(26px, 2.4vw, 40px);
+    margin-top: 10px;
+  }
+}
 @media (min-width: 900px) and (max-height: 860px), (min-width: 900px) and (max-width: 1240px) and (max-height: 960px) {
+  .svc-grid {
+    grid-template-rows: repeat(3, minmax(136px, auto));
+  }
   .svc-card {
-    padding: 14px 20px 12px;
+    min-height: 136px;
+    padding: 12px 18px 12px;
   }
   .svc-card-name {
     font-size: clamp(15px, 1.25vw, 18px);
@@ -1640,8 +1668,14 @@ html[data-lang="en"] .l-ta {
   .svc-card-desc {
     display: -webkit-box;
     -webkit-line-clamp: 2;
-    font-size: 11.5px;
+    font-size: 12px;
     line-height: 1.35;
+  }
+  .svc-card-seal {
+    width: 30px;
+    height: 30px;
+    right: 10px;
+    bottom: 10px;
   }
 }
 /* ---------- checklist / bring docs ---------- */
@@ -2625,8 +2659,25 @@ main {
   align-items: start;
 }
 .team .person {
-  /* the portrait is sized from the height left once the name, phones and heading fit */
-  width: min(340px, calc((var(--stage-h) - 2 * var(--screen-pad) - 230px) * 0.8));
+  width: min(300px, 26vw);
+  min-width: 240px;
+}
+.team .person-name {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  font-size: clamp(18px, 1.6vw, 24px);
+}
+.team .person-role {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+.team .person-plate {
+  overflow: visible;
+}
+.team .phone-pill {
+  max-width: 100%;
 }
 .team .person:nth-child(2) {
   margin-top: clamp(0px, 5svh, 56px);
@@ -2753,6 +2804,7 @@ main {
   position: absolute;
   inset: var(--peek) 0 0;
   transform-origin: 50% 0%;
+  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   will-change: transform, opacity;
   display: flex;
@@ -2960,6 +3012,7 @@ main {
   display: flex;
 }
 .bring-card {
+  display: none;
   width: 100%;
   max-height: 100%;
   grid-template-columns: 1fr;
@@ -2967,6 +3020,9 @@ main {
   gap: clamp(12px, 2svh, 20px);
   padding: clamp(18px, 3svh, 30px) clamp(20px, 2.4vw, 34px);
   animation: bring-in 0.6s var(--ease-out) both;
+}
+.bring-card.is-active {
+  display: grid;
 }
 .bring-card[data-acc="0"] { --accent: #8fcfa5; }
 .bring-card[data-acc="1"] { --accent: #e3cfa2; }
@@ -2989,12 +3045,10 @@ main {
   from {
     opacity: 0;
     transform: translateY(18px) scale(0.985);
-    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 @keyframes bring-row {
@@ -3064,12 +3118,13 @@ main {
     font-size: clamp(26px, 7.4vw, 42px);
   }
 
-  /* services: a swipeable rail of cards, one screen */
+  /* services: stacked cards, full width */
   .services {
-    min-height: 100svh;
+    min-height: 0;
+    height: auto;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     padding: calc(var(--safe-top) + var(--screen-pad)) 0 calc(var(--safe-bottom) + var(--screen-pad));
     box-sizing: border-box;
   }
@@ -3080,42 +3135,37 @@ main {
     margin-top: 10px;
   }
   .svc-grid {
-    flex-direction: row;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
     gap: 14px;
-    margin: clamp(16px, 3svh, 28px) calc(-1 * var(--gut)) 0;
-    padding: 4px var(--gut) 12px;
-    scroll-padding-inline: var(--gut);
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-  }
-  .svc-grid::-webkit-scrollbar {
-    display: none;
+    margin: clamp(16px, 3svh, 28px) 0 0;
+    padding: 0;
   }
   .svc-grid .svc-card {
-    flex: 0 0 min(80vw, 360px);
-    scroll-snap-align: start;
+    flex: none;
+    width: 100%;
+  }
+  .svc-card-desc,
+  .svc-card-name {
+    -webkit-line-clamp: unset;
+    display: block;
+    overflow: visible;
   }
 
-  /* team: the two portraits side by side as a swipe rail */
+  /* team: portraits stacked one under the other */
   .team .people {
     display: flex;
-    gap: 16px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    margin-inline: calc(-1 * var(--gut));
-    padding: 4px var(--gut) 12px;
-    scroll-padding-inline: var(--gut);
-    scrollbar-width: none;
-  }
-  .team .people::-webkit-scrollbar {
-    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    overflow: visible;
+    margin-inline: 0;
+    padding: 0;
   }
   .team .person {
-    flex: 0 0 auto;
-    width: min(76vw, 340px, calc((var(--stage-h) - 2 * var(--screen-pad) - 210px) * 0.8));
-    scroll-snap-align: start;
+    flex: none;
+    width: min(100%, 340px);
   }
   .team .person:nth-child(2) {
     margin-top: 0;
@@ -3151,15 +3201,19 @@ main {
     background: color-mix(in srgb, var(--accent) 14%, transparent);
   }
   .seq-deck {
-    --peek: 40px;
-    height: 100%;
-    max-height: 480px;
+    --peek: 0px;
+    height: auto;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    perspective: none;
   }
   .seq-card-ghost {
     font-size: clamp(84px, 26vw, 150px);
   }
 
-  /* checklist: tabs in a 2 x 2 grid, the list below */
+  /* checklist: every deed-type card stacked */
   .bring {
     grid-template-columns: 1fr;
     height: auto;
@@ -3170,45 +3224,31 @@ main {
     display: none;
   }
   .bring-tabs {
-    flex-direction: row;
-    gap: 8px;
-    overflow-x: auto;
-    margin-inline: calc(-1 * var(--gut));
-    padding: 2px var(--gut);
-    scrollbar-width: none;
-  }
-  .bring-tabs::-webkit-scrollbar {
     display: none;
   }
-  .bring-tab {
-    flex: 0 0 auto;
-    width: auto;
-    padding: 9px 14px;
-    gap: 8px;
-    border-radius: 999px;
+  .bring-view {
+    flex-direction: column;
+    gap: 14px;
+    max-height: none;
   }
-  .bring-tab-name {
-    font-size: 13px;
-    white-space: nowrap;
+  .bring-card,
+  .bring-card.is-active {
+    display: grid;
+    max-height: none;
+    padding: 16px;
+    animation: none;
   }
   .bring-card-left {
-    display: none;
-  }
-  .bring-card {
-    grid-template-rows: minmax(0, 1fr);
-    padding: 12px 16px;
+    display: block;
   }
   .bring-row {
     padding: 7px 4px;
-  }
-  .bring-view,
-  .bring-card {
-    max-height: none;
+    animation: none;
   }
 
-  /* contact */
+  /* contact: one card per row */
   .contact-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
   .contact-tile-wide,
   .contact-tile-wide:last-child {
@@ -3387,5 +3427,97 @@ main {
   .bring-card,
   .bring-row {
     animation: none;
+  }
+}
+
+/* Mobile: keep only the hero animation. Everything below it stays still and stacked. */
+@media (max-width: 899px) {
+  .section:not(.hero),
+  .services,
+  .team,
+  .process,
+  .checklist,
+  .contact {
+    min-height: 0;
+    height: auto;
+    justify-content: flex-start;
+  }
+  .process {
+    overflow: visible;
+  }
+  .seq,
+  .bring {
+    height: auto;
+    grid-template-columns: 1fr;
+  }
+  .seq-deck,
+  .process.is-still .seq-deck {
+    height: auto;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    perspective: none;
+  }
+  .seq-card,
+  .process.is-still .seq-card {
+    position: relative;
+    inset: auto;
+    min-height: 0;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .seq-steps {
+    display: none;
+  }
+  .svc-grid {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  .svc-grid .svc-card {
+    width: 100%;
+    flex: none;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .team .people {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: visible;
+  }
+  .team .person {
+    width: min(100%, 340px);
+    display: block;
+    grid-template-columns: none;
+  }
+  .bring-tabs {
+    display: none;
+  }
+  .bring-view {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .bring-card,
+  .bring-card.is-active {
+    display: grid;
+    animation: none;
+  }
+  .bring-row {
+    animation: none;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  section[data-theme]:not(.hero)::before,
+  .person-ring::before,
+  .pulse,
+  .status-dot,
+  .bring-card,
+  .bring-row {
+    animation: none !important;
   }
 }

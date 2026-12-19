@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { about, tel } from "@/lib/content";
 import { onReady } from "@/lib/ready";
-import { reducedMotion } from "@/lib/scroll";
+import { quietMotion } from "@/lib/scroll";
 import { T } from "./T";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -22,7 +22,7 @@ export default function Team() {
 
   useEffect(() => {
     const el = root.current!;
-    if (reducedMotion()) return;
+    if (quietMotion()) return;
     const ctx = gsap.context(() => {});
     const cleanups: (() => void)[] = [];
 
@@ -34,12 +34,23 @@ export default function Team() {
           const plate = card.querySelector<HTMLElement>(".person-plate")!;
           const info = card.querySelector<HTMLElement>(".person-info")!;
 
+          // Keep portraits visible even if a desktop pin delays the scroll trigger.
+          // Transform/opacity is used instead of clip-path, which Firefox can leave stuck.
+          gsap.set(frame, { autoAlpha: 1, y: 0, clearProps: "clipPath" });
+          gsap.set([plate, info], { autoAlpha: 1, y: 0 });
+          gsap.set(img, { scale: 1 });
+
           gsap
-            .timeline({ scrollTrigger: { trigger: card, start: "top 82%" }, delay: i * 0.18 })
-            .fromTo(frame, { clipPath: "inset(100% 0% 0% 0% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 28px)", duration: 1.5, ease: "expo.inOut" })
-            .fromTo(img, { scale: 1.35 }, { scale: 1, duration: 1.9, ease: "expo.out" }, 0.15)
-            .fromTo(plate, { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.1, ease: "expo.out" }, 0.9)
-            .fromTo(info, { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, ease: "power3.out" }, 1.05);
+            .timeline({
+              delay: i * 0.18,
+              scrollTrigger: { trigger: card, start: "top 82%", once: true },
+            })
+            .fromTo(frame, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 1.15, ease: "expo.out", immediateRender: false })
+            .fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.4, ease: "expo.out", immediateRender: false }, 0.08)
+            .fromTo(plate, { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, ease: "expo.out", immediateRender: false }, 0.35)
+            .fromTo(info, { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.85, ease: "power3.out", immediateRender: false }, 0.48);
+
+          requestAnimationFrame(() => ScrollTrigger.refresh());
 
           // parallax: the photo drifts inside its frame
           gsap.fromTo(

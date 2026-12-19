@@ -36,6 +36,8 @@ export default function Hero() {
           start: "top top",
           end: () => `+=${window.innerHeight * 2.1}`,
           pin: true,
+          pinType: "fixed",
+          invalidateOnRefresh: true,
           scrub: reduced ? true : 0.6,
           onUpdate: (self) => {
             heroBus.progress = self.progress;
@@ -65,6 +67,12 @@ export default function Hero() {
         .to(".hero-ctas", { autoAlpha: 1, y: 0, duration: 1, ease: "power3.out" }, 0.7)
         .to(".hero-foot", { autoAlpha: 1, y: 0, duration: 1, ease: "power3.out" }, 0.9);
       ctx.add(() => intro);
+      // If the intro stalls in Firefox, show the hero copy anyway.
+      const failsafe = window.setTimeout(() => {
+        gsap.set([".hero-eyebrow", ".hero-sub", ".hero-ctas", ".hero-foot"], { autoAlpha: 1, y: 0 });
+        gsap.set(".hero-copy .wi", { yPercent: 0 });
+      }, 2600);
+      ctx.add(() => () => window.clearTimeout(failsafe));
     });
 
     return () => {

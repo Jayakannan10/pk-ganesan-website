@@ -57,3 +57,10 @@ export function scrollToSection(key: string) {
 
 export const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Phones and small tablets: same breakpoint the layout uses. */
+export const isMobile = () =>
+  typeof window !== "undefined" && window.matchMedia("(max-width: 899px)").matches;
+
+/** Skip section motion on mobile and when the visitor asks for reduced motion. Hero keeps its own path. */
+export const quietMotion = () => reducedMotion() || isMobile();

@@ -3,15 +3,16 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { markReady } from "@/lib/ready";
-import { reducedMotion } from "@/lib/scroll";
+import { quietMotion } from "@/lib/scroll";
 
 export default function Loader() {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = root.current!;
-    if (reducedMotion()) {
+    if (quietMotion()) {
       el.remove();
+      document.documentElement.classList.remove("is-loading");
       markReady();
       return;
     }
@@ -39,8 +40,17 @@ export default function Loader() {
     };
     fontsReady.then(go);
     const t = setTimeout(go, 1200);
+    // Font loading can stall in Firefox. Only force the curtain open if the page is still locked.
+    const failsafe = window.setTimeout(() => {
+      if (!document.documentElement.classList.contains("is-loading")) return;
+      go();
+      document.documentElement.classList.remove("is-loading");
+      markReady();
+      el.style.display = "none";
+    }, 5000);
     return () => {
       clearTimeout(t);
+      clearTimeout(failsafe);
       tl.kill();
     };
   }, []);

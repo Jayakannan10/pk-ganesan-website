@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { nav, tel } from "@/lib/content";
 import { T } from "./T";
 import { setLang, useLang, type Lang } from "@/lib/lang";
-import { getLenis, scrollToSection, reducedMotion } from "@/lib/scroll";
+import { getLenis, scrollToSection, quietMotion } from "@/lib/scroll";
 import { onReady } from "@/lib/ready";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -24,7 +24,11 @@ export default function Header() {
     const ctx = gsap.context(() => {});
     const off = onReady(() => {
       ctx.add(() => {
-        gsap.fromTo(el, { yPercent: -100 }, { yPercent: 0, duration: 1, ease: "expo.out", delay: 0.6 });
+        if (!quietMotion()) {
+          gsap.fromTo(el, { yPercent: -100 }, { yPercent: 0, duration: 1, ease: "expo.out", delay: 0.6 });
+          const failsafe = window.setTimeout(() => gsap.set(el, { yPercent: 0 }), 2600);
+          ctx.add(() => () => window.clearTimeout(failsafe));
+        }
         ScrollTrigger.create({
           start: 0,
           end: "max",
@@ -60,7 +64,7 @@ export default function Header() {
 
   const switchLang = (next: Lang) => {
     if (next === lang || busy.current) return;
-    if (reducedMotion()) {
+    if (quietMotion()) {
       setLang(next);
       ScrollTrigger.refresh();
       return;

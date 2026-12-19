@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Bi } from "@/lib/content";
 import { checklist } from "@/lib/content";
 import { onReady } from "@/lib/ready";
-import { getLenis, reducedMotion } from "@/lib/scroll";
+import { getLenis, quietMotion } from "@/lib/scroll";
 import { T } from "./T";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -61,7 +61,7 @@ export default function Checklist() {
     const el = root.current!;
     const ctx = gsap.context(() => {});
     const off = onReady(() => {
-      if (reducedMotion()) return;
+      if (quietMotion()) return;
       ctx.add(() => {
         const mm = gsap.matchMedia();
         mm.add("(min-width: 900px) and (min-height: 600px)", () => {
@@ -70,7 +70,8 @@ export default function Checklist() {
             start: "top top",
             end: () => `+=${window.innerHeight * 0.7 * n}`,
             pin: true,
-            anticipatePin: 1,
+            pinType: "fixed",
+            invalidateOnRefresh: true,
             onUpdate: (self) => setActive(Math.min(n - 1, Math.floor(self.progress * n))),
           });
           return () => {
@@ -93,8 +94,6 @@ export default function Checklist() {
     if (lenis) lenis.scrollTo(y, { duration: 1 });
     else window.scrollTo({ top: y, behavior: "smooth" });
   };
-
-  const g = groups[active];
 
   return (
     <section className="checklist section" data-section="checklist" data-theme="vermillion" ref={root}>
@@ -120,7 +119,7 @@ export default function Checklist() {
                 role="tab"
                 id={`bring-tab-${group.id}`}
                 aria-selected={gi === active}
-                aria-controls="bring-panel"
+                aria-controls={`bring-panel-${group.id}`}
                 className={`bring-tab${gi === active ? " is-active" : ""}`}
                 data-acc={gi % 3}
                 onClick={() => go(gi)}
@@ -136,34 +135,36 @@ export default function Checklist() {
         </header>
 
         <div className="bring-view">
-          <article
-            key={g.id}
-            id="bring-panel"
-            role="tabpanel"
-            aria-labelledby={`bring-tab-${g.id}`}
-            className={`bring-card is-${g.id}`}
-            data-acc={active % 3}
-          >
-            <span className="bring-card-corners" aria-hidden="true" />
-            <div className="bring-card-left">
-              <span className="mono bring-card-num">
-                {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
-              </span>
-              <h3 className="bring-card-title">
-                <T t={g.title} />
-              </h3>
-            </div>
-            <ul className="bring-card-list">
-              {g.items.map((item, i) => (
-                <li key={i} className="bring-row" style={{ "--r": i } as CSSProperties}>
-                  <span className="mono bring-row-num">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="bring-row-text">
-                    <ItemText t={item} />
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </article>
+          {groups.map((group, gi) => (
+            <article
+              key={group.id}
+              id={`bring-panel-${group.id}`}
+              role="tabpanel"
+              aria-labelledby={`bring-tab-${group.id}`}
+              className={`bring-card is-${group.id}${gi === active ? " is-active" : ""}`}
+              data-acc={gi % 3}
+            >
+              <span className="bring-card-corners" aria-hidden="true" />
+              <div className="bring-card-left">
+                <span className="mono bring-card-num">
+                  {String(gi + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+                </span>
+                <h3 className="bring-card-title">
+                  <T t={group.title} />
+                </h3>
+              </div>
+              <ul className="bring-card-list">
+                {group.items.map((item, i) => (
+                  <li key={i} className="bring-row" style={{ "--r": i } as CSSProperties}>
+                    <span className="mono bring-row-num">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="bring-row-text">
+                      <ItemText t={item} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
       </div>
     </section>

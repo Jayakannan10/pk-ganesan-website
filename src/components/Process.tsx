@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { process as proc } from "@/lib/content";
 import { onReady } from "@/lib/ready";
-import { getLenis, reducedMotion } from "@/lib/scroll";
+import { getLenis, quietMotion } from "@/lib/scroll";
 import { T } from "./T";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -51,9 +51,8 @@ export default function Process() {
             z: -k * 70,
             rotationX: 0,
             scale: 1 - k * 0.045,
-            autoAlpha: d > 3 ? 0 : 1, // opaque: depth reads through brightness, never see-through
+            autoAlpha: d > 3 ? 0 : 1, // opaque: depth reads through stacking, never see-through
             zIndex: 10 - i,
-            filter: `brightness(${1 - k * 0.22})`,
           });
         } else {
           // turned: hinged at the top, the sheet swings up toward the viewer and away
@@ -65,17 +64,20 @@ export default function Process() {
             scale: 1,
             autoAlpha: 1 - smooth(0.45, 0.95, e),
             zIndex: 20 + i,
-            filter: "brightness(1)",
           });
         }
       });
       fill.style.transform = `scaleY(${p / (n - 1)})`;
       setActive(Math.min(n - 1, Math.round(p)));
     };
-    pose(0);
+    if (quietMotion()) {
+      setStill(true);
+    } else {
+      pose(0);
+    }
 
     const off = onReady(() => {
-      if (reducedMotion()) {
+      if (quietMotion()) {
         gsap.set(cards, { clearProps: "all" });
         setStill(true);
         return;
@@ -86,7 +88,8 @@ export default function Process() {
           start: "top top",
           end: () => `+=${window.innerHeight * 0.8 * (n - 1)}`,
           pin: true,
-          anticipatePin: 1,
+          pinType: "fixed",
+          invalidateOnRefresh: true,
           onUpdate: (self) => {
             const q = clamp01(self.progress / TRAVEL) * (n - 1);
             const k = Math.min(n - 2, Math.floor(q));

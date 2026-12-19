@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { services, contact, wa } from "@/lib/content";
 import { useLang } from "@/lib/lang";
 import { onReady } from "@/lib/ready";
-import { reducedMotion } from "@/lib/scroll";
+import { quietMotion } from "@/lib/scroll";
 import type { CardScene } from "./services/CardScene";
 import { T } from "./T";
 
@@ -25,7 +25,7 @@ export default function Services() {
     const el = root.current!;
     const ctx = gsap.context(() => {});
     const off = onReady(() => {
-      if (reducedMotion()) return;
+      if (quietMotion()) return;
       ctx.add(() => {
         const mm = gsap.matchMedia();
 
@@ -45,7 +45,6 @@ export default function Services() {
           gsap.from(el.querySelectorAll(".svc-head > *"), {
             autoAlpha: 0,
             y: 26,
-            filter: "blur(12px)",
             stagger: 0.12,
             ease: "none",
             scrollTrigger: { trigger: el, start: "top 80%", end: "top 15%", scrub: true },
@@ -56,9 +55,12 @@ export default function Services() {
             start: "top top",
             end: () => `+=${window.innerHeight * STAGE_VH}`,
             pin: true,
+            pinType: "fixed",
+            invalidateOnRefresh: true,
             onUpdate: (self) => {
               progress = self.progress;
               scene?.setProgress(progress);
+              if (progress >= 0.98) el.classList.add("is-formed");
             },
             // the menu lands where the grid has just formed, so "Services" always shows the services
             onRefresh: (self) => {
@@ -72,6 +74,7 @@ export default function Services() {
             canvas.style.display = "none";
             pin.kill();
             delete el.dataset.navY;
+            gsap.set(cards, { clearProps: "all" });
             ScrollTrigger.refresh();
           };
 
@@ -207,24 +210,6 @@ export default function Services() {
             delete el.dataset.navY;
             canvas.style.display = "";
           };
-        });
-
-        // Phones: no pin; each card arrives from the depth with a full turn as it scrolls in.
-        mm.add("(max-width: 899px)", () => {
-          gsap.utils.toArray<HTMLElement>(".svc-card", el).forEach((card, i) => {
-            gsap.fromTo(
-              card,
-              { rotationY: i % 2 ? 360 : -360, z: -520, scale: 0.6, autoAlpha: 0, transformPerspective: 1100 },
-              {
-                rotationY: 0,
-                z: 0,
-                scale: 1,
-                autoAlpha: 1,
-                ease: "power2.out",
-                scrollTrigger: { trigger: card, start: "top 98%", end: "top 58%", scrub: true },
-              },
-            );
-          });
         });
       });
     });

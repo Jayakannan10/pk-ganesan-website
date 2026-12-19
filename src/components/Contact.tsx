@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { contact, tel, wa } from "@/lib/content";
 import { onReady } from "@/lib/ready";
-import { reducedMotion } from "@/lib/scroll";
+import { quietMotion } from "@/lib/scroll";
 import { T } from "./T";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -70,7 +70,7 @@ export default function Contact() {
 
   useEffect(() => {
     const el = root.current!;
-    if (reducedMotion()) return;
+    if (quietMotion()) return;
     const ctx = gsap.context(() => {});
     const off = onReady(() => {
       ctx.add(() => {
@@ -79,10 +79,9 @@ export default function Contact() {
             autoAlpha: 0,
             y: 56,
             rotateY: i % 2 ? -12 : 12,
-            filter: "blur(12px)",
             duration: 1.15,
             ease: "expo.out",
-            scrollTrigger: { trigger: tile, start: "top 88%" },
+            scrollTrigger: { trigger: tile, start: "top 88%", once: true },
           });
         });
       });
