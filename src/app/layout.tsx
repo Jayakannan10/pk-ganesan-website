@@ -70,8 +70,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#07090d" },
-    { media: "(prefers-color-scheme: light)", color: "#07090d" },
+    { media: "(prefers-color-scheme: dark)", color: "#10241a" },
+    { media: "(prefers-color-scheme: light)", color: "#10241a" },
   ],
   colorScheme: "dark",
   // draw under the notch / home bar; the CSS keeps content clear with env(safe-area-inset-*)

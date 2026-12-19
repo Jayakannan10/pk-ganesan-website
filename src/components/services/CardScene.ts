@@ -212,7 +212,7 @@ export class CardScene {
     const size = new Float32Array(N);
     const seed = new Float32Array(N);
     const col = new Float32Array(N * 3);
-    const palette = [new THREE.Color("#12b39a"), new THREE.Color("#e8364f"), new THREE.Color("#ffa62b"), new THREE.Color("#fff6ec")];
+    const palette = [new THREE.Color("#8fcfa5"), new THREE.Color("#8b5cf6"), new THREE.Color("#e8dcc4"), new THREE.Color("#f6efe0")];
     for (let i = 0; i < N; i++) {
       pos[i * 3] = (Math.random() * 2 - 1) * 24;
       pos[i * 3 + 1] = (Math.random() * 2 - 1) * 14;
@@ -284,7 +284,7 @@ export class CardScene {
             uSettle: { value: 0 },
             uAspect: { value: 16 / 9 },
             uRadius: { value: 0.14 },
-            uRimHot: { value: new THREE.Color("#e8b56a") },
+            uRimHot: { value: new THREE.Color("#a78bfa") },
           },
         });
         const mesh = new THREE.Mesh(this.geo, mat);

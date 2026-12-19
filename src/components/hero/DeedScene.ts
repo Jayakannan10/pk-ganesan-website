@@ -50,7 +50,7 @@ type Ctx = CanvasRenderingContext2D & { letterSpacing?: string };
 export type DeedLang = "ta" | "en";
 
 /** Printed form colour (deep wine) and the specimen content, one full deed per language. */
-const PRINT = "58,20,36";
+const PRINT = "31,61,43"; // forest-green print, the site's base colour
 const print = (a: number) => `rgba(${PRINT},${a})`;
 
 type DeedCopy = {
@@ -146,7 +146,7 @@ function drawPaper(f: SceneFonts, lang: DeedLang) {
   const g = g0 as Ctx;
   const rnd = mulberry32(11);
 
-  g.fillStyle = "#f5efe2";
+  g.fillStyle = "#f1e9d6";
   g.fillRect(0, 0, TEX_W, TEX_H);
   const grd = g.createRadialGradient(TEX_W * 0.42, TEX_H * 0.38, 80, TEX_W / 2, TEX_H / 2, TEX_H * 0.78);
   grd.addColorStop(0, "rgba(255,255,255,0.4)");
@@ -187,10 +187,10 @@ function drawPaper(f: SceneFonts, lang: DeedLang) {
   g.font = ta ? `600 17px ${f.sansTa}` : `600 15px ${f.mono}`;
   g.letterSpacing = ta ? "0px" : "4px";
   const tagW = g.measureText(T.specimen).width + 28;
-  g.strokeStyle = "rgba(200,40,63,0.75)";
+  g.strokeStyle = "rgba(124, 77, 223,0.75)";
   g.lineWidth = 1.5;
   g.strokeRect(MARGIN - 4, 92, tagW, 34);
-  g.fillStyle = "rgba(200,40,63,0.85)";
+  g.fillStyle = "rgba(124, 77, 223,0.85)";
   g.textAlign = "left";
   g.fillText(T.specimen, MARGIN + 10, 115);
   g.textAlign = "right";
@@ -505,9 +505,9 @@ void main() {
 
 function buildStamp() {
   const group = new THREE.Group();
-  const wood = new THREE.MeshStandardMaterial({ color: "#3a2416", roughness: 0.32, metalness: 0.05 });
-  const brass = new THREE.MeshStandardMaterial({ color: "#c09a55", roughness: 0.28, metalness: 0.95 });
-  const rubber = new THREE.MeshStandardMaterial({ color: "#5a0f1e", roughness: 0.85, metalness: 0 });
+  const wood = new THREE.MeshStandardMaterial({ color: "#23382a", roughness: 0.32, metalness: 0.05 });
+  const brass = new THREE.MeshStandardMaterial({ color: "#c9b994", roughness: 0.28, metalness: 0.95 });
+  const rubber = new THREE.MeshStandardMaterial({ color: "#3b1f80", roughness: 0.85, metalness: 0 });
 
   const handleProfile = [
     [0.0, 0.3], [0.085, 0.3], [0.07, 0.36], [0.062, 0.5], [0.075, 0.6], [0.13, 0.7],
@@ -581,9 +581,9 @@ export class DeedScene {
     this.scene.environmentIntensity = 0.55;
     this.disposables.push(env);
 
-    const key = new THREE.DirectionalLight("#ffd6a0", 2.5);
+    const key = new THREE.DirectionalLight("#f1e6cc", 2.5);
     key.position.set(-3, 5, 6);
-    const rim = new THREE.DirectionalLight("#4fe0c8", 1.55);
+    const rim = new THREE.DirectionalLight("#8fcfa5", 1.55);
     rim.position.set(4, -1, -3);
     this.scene.add(key, rim);
 
@@ -622,7 +622,7 @@ export class DeedScene {
         uSealRot: { value: -0.18 },
         uLightDir: { value: new THREE.Vector3(-0.45, 0.65, 0.9) },
         uInkColor: { value: new THREE.Color("#1f2b5e") }, // blue-black pen
-        uSealColor: { value: new THREE.Color("#c8283f") }, // pomegranate seal
+        uSealColor: { value: new THREE.Color("#7c4ddf") }, // violet office-stamp ink (Electric Purple)
       },
     });
     const paperGeo = new THREE.PlaneGeometry(PAPER_W, PAPER_H, 48, 68);

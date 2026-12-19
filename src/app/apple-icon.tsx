@@ -13,9 +13,9 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#07090d",
+          background: "#10241a",
           borderRadius: 36,
-          border: "5px solid #c48a3a",
+          border: "5px solid #8b5cf6",
         }}
       >
         <div
@@ -24,7 +24,7 @@ export default function AppleIcon() {
             fontSize: 58,
             fontWeight: 700,
             letterSpacing: "-0.04em",
-            color: "#f4efe6",
+            color: "#e8dcc4",
             fontFamily: "Georgia, serif",
           }}
         >

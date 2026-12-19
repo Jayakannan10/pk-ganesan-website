@@ -10,7 +10,7 @@ export const nav: { key: string; label: Bi }[] = [
 ];
 
 export const hero = {
-  eyebrow: { ta: "அரசு உரிமம் பெற்ற பத்திர எழுத்தர்கள் · போடிநாயக்கனூர்", en: "Government-licensed deed writers · Bodinayakanur" },
+  eyebrow: { ta: "அரசு உரிமம் பெற்ற பத்திர எழுத்தர் · போடிநாயக்கனூர்", en: "Government-licensed deed writers · Bodinayakanur" },
   title: { ta: "உங்கள் சொத்து ஆவணங்கள், சரியாக எழுதப்பட்டு.", en: "Property documents, written right." },
   sub: {
     ta: "சொத்து வாங்க, விற்கத் தேவையான பத்திரங்களை தெளிவாக எழுதித் தருகிறோம். பதிவு வரை உங்களுடன் இருக்கிறோம்.",

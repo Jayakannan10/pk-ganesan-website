@@ -55,7 +55,7 @@ export function paintCard(card: HTMLElement, scale: number): HTMLCanvasElement {
   const cs = getComputedStyle(card);
   const root = getComputedStyle(document.documentElement);
   const rule = cs.getPropertyValue("--rule").trim() || "rgba(255,255,255,0.18)";
-  const accent = cs.getPropertyValue("--accent").trim() || "#e8b56a";
+  const accent = cs.getPropertyValue("--accent").trim() || "#a78bfa";
   const radius = 28;
 
   // clear — transparent glass plate
@@ -67,13 +67,13 @@ export function paintCard(card: HTMLElement, scale: number): HTMLCanvasElement {
   const glass = ctx.createLinearGradient(0, 0, w, h);
   glass.addColorStop(0, "rgba(255,255,255,0.20)");
   glass.addColorStop(0.42, "rgba(255,255,255,0.07)");
-  glass.addColorStop(1, "rgba(196,138,58,0.12)");
+  glass.addColorStop(1, "rgba(139, 92, 246,0.12)");
   ctx.fillStyle = glass;
   ctx.fill();
 
   // deeper glass body
   roundRect(ctx, 0, 0, w, h, radius);
-  ctx.fillStyle = "rgba(8,12,18,0.42)";
+  ctx.fillStyle = "rgba(16, 36, 26,0.42)";
   ctx.fill();
 
   // rim
@@ -93,7 +93,7 @@ export function paintCard(card: HTMLElement, scale: number): HTMLCanvasElement {
   sheen.addColorStop(0, "rgba(255,255,255,0.38)");
   sheen.addColorStop(0.32, "rgba(255,255,255,0)");
   sheen.addColorStop(0.7, "rgba(255,255,255,0)");
-  sheen.addColorStop(1, "rgba(232,181,106,0.14)");
+  sheen.addColorStop(1, "rgba(167, 139, 250,0.14)");
   roundRect(ctx, 0, 0, w, h, radius);
   ctx.fillStyle = sheen;
   ctx.fill();
@@ -109,7 +109,7 @@ export function paintCard(card: HTMLElement, scale: number): HTMLCanvasElement {
     ctx.arc(cx, cy, rad, 0, Math.PI * 2);
     ctx.fillStyle = "rgba(255,255,255,0.06)";
     ctx.fill();
-    ctx.strokeStyle = "rgba(232,181,106,0.55)";
+    ctx.strokeStyle = "rgba(167, 139, 250,0.55)";
     ctx.lineWidth = 1.1;
     ctx.stroke();
     ctx.beginPath();
