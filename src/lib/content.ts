@@ -10,7 +10,7 @@ export const nav: { key: string; label: Bi }[] = [
 ];
 
 export const hero = {
-  eyebrow: { ta: "அரசு உரிமம் பெற்ற பத்திர எழுத்தர் · போடிநாயக்கனூர்", en: "Government-licensed deed writers · Bodinayakanur" },
+  eyebrow: { ta: "P.K. கணேசன் · அரசு உரிமம் பெற்ற பத்திர எழுத்தர் · போடிநாயக்கனூர்", en: "P.K Ganesan · Licensed deed writers · Bodinayakanur" },
   title: { ta: "உங்கள் சொத்து ஆவணங்கள், சரியாக எழுதப்பட்டு.", en: "Property documents, written right." },
   sub: {
     ta: "சொத்து வாங்க, விற்கத் தேவையான பத்திரங்களை தெளிவாக எழுதித் தருகிறோம். பதிவு வரை உங்களுடன் இருக்கிறோம்.",
@@ -27,7 +27,10 @@ export const about = {
   label: { ta: "எங்களைப் பற்றி", en: "About us" },
   team: { ta: "எங்கள் குழு", en: "The people" },
   title: { ta: "60 ஆண்டுகளாக தொடர்ந்து மக்கள் சேவையில்", en: "Serving people for 60 years" },
-  lead: { ta: "3-வது தலைமுறையாக அரசு உரிமம் பெற்ற பத்திர எழுத்தர்கள்.", en: "Government-licensed deed writers, now in the third generation." },
+  lead: {
+    ta: "P.K. கணேசன் டாக்குமென்டேஷன், போடிநாயக்கனூரில் 3-வது தலைமுறையாக அரசு உரிமம் பெற்ற பத்திர எழுத்தர் அலுவலகம்.",
+    en: "P.K Ganesan Documentation is a government-licensed deed writer office in Bodinayakanur, Theni, now in the third generation.",
+  },
   years: { ta: "ஆண்டுகள்", en: "years" },
   generation: { ta: "தலைமுறை", en: "generation" },
   licenceLabel: { ta: "ஆவண உரிமம் எண்", en: "Document writer licence no." },
@@ -170,7 +173,7 @@ export const contact = {
 };
 
 export const footer = {
-  tagline: { ta: "சொத்து ஆவண எழுத்தர் அலுவலகம்", en: "Property document writers" },
+  tagline: { ta: "P.K. கணேசன் · போடிநாயக்கனூர் பத்திர எழுத்தர்", en: "P.K Ganesan · Deed writers, Bodinayakanur" },
   top: { ta: "மேலே செல்ல", en: "Back to top" },
 };
 
