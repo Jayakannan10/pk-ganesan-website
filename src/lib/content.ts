@@ -67,7 +67,7 @@ export const services = {
     { name: { ta: "வாடகை / குத்தகை ஒப்பந்தம்", en: "Rental and lease agreement" }, desc: { ta: "வீடு, கடை, நிலம் வாடகைக்கு விடுவதற்கு.", en: "For renting out a house, shop or land." } },
     { name: { ta: "பொது அதிகார பத்திரம்", en: "Power of attorney" }, desc: { ta: "உங்கள் சார்பில் சொத்து விவகாரங்களைக் கவனிக்க ஒருவரை நியமிக்க.", en: "Authorising someone to act for you on property matters." } },
     { name: { ta: "உயில்", en: "Will" }, desc: { ta: "உங்கள் சொத்து யாருக்குச் சேர வேண்டும் என்பதை எழுதி வைக்க.", en: "Writing down who should inherit your property." } },
-    { name: { ta: "பட்டா மாற்றம், வில்லங்கச் சான்று", en: "Patta transfer and EC" }, desc: { ta: "பட்டா பெயர் மாற்றம், வில்லங்கச் சான்றிதழுக்கான விண்ணப்பங்கள்.", en: "Applications for patta name change and encumbrance certificate." } },
+    { name: { ta: "வில்லங்கச் சான்று மற்றும் நகல்", en: "Patta transfer and EC" }, desc: { ta: "பட்டா பெயர் மாற்றம், வில்லங்கச் சான்றிதழுக்கான விண்ணப்பங்கள்.", en: "Applications for patta name change and encumbrance certificate." } },
   ] as { name: Bi; desc: Bi }[],
 };
 

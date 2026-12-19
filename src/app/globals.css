@@ -1399,7 +1399,7 @@ html[data-lang="en"] .l-ta {
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  padding: 22px 24px 20px;
+  padding: 18px 24px 16px;
   display: flex;
   flex-direction: column;
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 42%, rgba(139, 92, 246, 0.08));
@@ -1569,13 +1569,13 @@ html[data-lang="en"] .l-ta {
 .svc-card-name {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   overflow: hidden;
   overflow-wrap: anywhere;
   word-break: break-word;
   font-family: var(--f-display);
   font-weight: 500;
-  font-size: clamp(18px, 1.55vw, 26px);
+  font-size: clamp(16px, 1.35vw, 22px);
   line-height: 1.2;
   letter-spacing: -0.02em;
   transition: color 0.4s;
@@ -1590,16 +1590,6 @@ html[data-lang="en"] .l-ta {
 .svc-card:hover .svc-card-name {
   color: var(--accent);
 }
-.svc-card-sub {
-  display: block;
-  margin-top: 2px;
-  color: var(--fg-muted);
-  font-size: 10px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 100%;
-}
 .svc-card-desc {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -1607,8 +1597,8 @@ html[data-lang="en"] .l-ta {
   overflow: hidden;
   overflow-wrap: anywhere;
   margin-top: 4px;
-  font-size: 12.5px;
-  line-height: 1.45;
+  font-size: clamp(11.5px, 0.95vw, 13px);
+  line-height: 1.4;
   color: var(--fg-muted);
 }
 .svc-card-name .l-en,
@@ -1641,16 +1631,19 @@ html[data-lang="en"] .l-ta {
   white-space: nowrap;
 }
 @media (min-width: 900px) and (max-height: 860px), (min-width: 900px) and (max-width: 1240px) and (max-height: 960px) {
+  .svc-card {
+    padding: 14px 20px 12px;
+  }
+  .svc-card-name {
+    font-size: clamp(15px, 1.25vw, 18px);
+  }
   .svc-card-desc {
-    display: none;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    font-size: 11.5px;
+    line-height: 1.35;
   }
 }
-@media (min-width: 900px) and (max-height: 600px) {
-  .svc-card-sub {
-    display: none;
-  }
-}
-
 /* ---------- checklist / bring docs ---------- */
 section.checklist[data-theme]::before {
   z-index: -1;
@@ -2372,7 +2365,7 @@ main {
   }
   .svc-card {
     min-height: 0;
-    padding: 22px 20px 18px;
+    padding: 22px 22px 18px;
     overflow: hidden;
   }
   .svc-card-ghost {
@@ -2383,10 +2376,6 @@ main {
   .svc-card-name {
     font-size: clamp(22px, 6.5vw, 28px);
     -webkit-line-clamp: 3;
-  }
-  .svc-card-sub {
-    margin-top: 6px;
-    font-size: 11px;
   }
   .svc-card-desc {
     margin-top: 8px;
@@ -3337,27 +3326,32 @@ main {
   .team .person-plate {
     padding: 8px 10px;
   }
-  /* services: short cards, title and number only */
+  /* services: short landscape cards still show the description */
   .svc-title {
     margin-top: 6px;
     font-size: clamp(20px, 6svh, 28px);
   }
-  .svc-lead,
-  .svc-grid .svc-card-desc {
+  .svc-lead {
     display: none;
+  }
+  .svc-grid .svc-card-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    font-size: 12px;
+    line-height: 1.35;
   }
   .svc-grid {
     margin-top: 10px;
   }
   .svc-grid .svc-card {
     flex-basis: min(42vw, 320px);
-    padding: 12px 16px 10px;
+    padding: 14px 18px 12px;
   }
   .svc-grid .svc-card-ghost {
     font-size: 56px;
   }
   .svc-grid .svc-card-name {
-    font-size: 19px;
+    font-size: 18px;
   }
   .svc-grid .svc-card-body {
     padding-top: 8px;

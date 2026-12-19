@@ -159,10 +159,9 @@ export default function Services() {
                 }
                 const item = services.items[i];
                 const l = langRef.current;
-                const other = l === "ta" ? "en" : "ta";
                 tip.querySelector("[data-c]")!.textContent = `${String(i + 1).padStart(2, "0")} · ${services.label[l]}`;
                 tip.querySelector("[data-t]")!.textContent = item.name[l];
-                tip.querySelector("[data-s]")!.textContent = `${item.name[other]} · ${services.ask[l]} ↗`;
+                tip.querySelector("[data-s]")!.textContent = `${services.ask[l]} ↗`;
                 tip.style.opacity = "1";
                 placeTip();
               };
@@ -293,10 +292,6 @@ export default function Services() {
                     <span className="l-en" lang="en">
                       {s.name.en}
                     </span>
-                  </span>
-                  <span className="svc-card-sub mono">
-                    <span className="l-ta">{s.name.en}</span>
-                    <span className="l-en">{s.name.ta}</span>
                   </span>
                   <span className="svc-card-desc">
                     <T t={s.desc} />
